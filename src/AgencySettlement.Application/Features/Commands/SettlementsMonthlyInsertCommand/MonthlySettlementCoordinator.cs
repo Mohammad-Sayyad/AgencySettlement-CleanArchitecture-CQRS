@@ -182,10 +182,11 @@ namespace AgencySettlement.Application.Features.Commands.SettlementsMonthlyInser
                     cancellationToken);
 
             var existingSettlements =
-                await _settlementRepository.GetForMonthlyCalculationAsync(
-                    yearId,
-                    agencyIds,
-                    cancellationToken);
+     await _settlementRepository.GetForMonthlyCalculationAsync(
+         yearId,
+         agencyIds,
+         month,
+         cancellationToken);
 
             var existingOrderDictionary =
      existingOrders.ToDictionary(

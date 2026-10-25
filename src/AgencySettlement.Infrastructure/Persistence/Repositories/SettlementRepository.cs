@@ -86,9 +86,10 @@ namespace AgencySettlement.Infrastructure.Persistence.Repositories
         }
 
         public async Task<List<Settlement>> GetForMonthlyCalculationAsync(
-    int yearId,
-    List<int> agencyIds,
-    CancellationToken cancellationToken)
+        int yearId,
+        List<int> agencyIds,
+        string month,
+        CancellationToken cancellationToken)
         {
             if (agencyIds.Count == 0)
             {
@@ -98,7 +99,8 @@ namespace AgencySettlement.Infrastructure.Persistence.Repositories
             return await _context.Settlements
                 .Where(x =>
                     x.YearId == yearId &&
-                    agencyIds.Contains(x.AgencyId))
+                    agencyIds.Contains(x.AgencyId) &&
+                    x.PersianExecutionDate == month)
                 .ToListAsync(cancellationToken);
         }
 
