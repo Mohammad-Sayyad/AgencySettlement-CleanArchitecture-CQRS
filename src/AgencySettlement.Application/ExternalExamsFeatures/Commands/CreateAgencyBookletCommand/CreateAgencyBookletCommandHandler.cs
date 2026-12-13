@@ -73,6 +73,7 @@ public class CreateAgencyBookletCommandHandler
             Message: message
         );
     }
+    //
 
     private static void ValidateRequest(CreateAgencyBookletRequest request)
     {
