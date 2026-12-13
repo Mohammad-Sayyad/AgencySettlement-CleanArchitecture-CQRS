@@ -67,5 +67,18 @@ namespace AgencySettlement.Infrastructure.Persistence.Repositories
                     agencyIds.Contains(x.AgencyId))
                 .ToListAsync(cancellationToken);
         }
+
+        public async Task<List<SettlementOrder>> GetForMonthlyCalculationByDateAsync(
+    int yearId,
+    string month,
+    CancellationToken cancellationToken)
+        {
+            return await _context.SettlementOrders
+                .Include(x => x.Items)
+                .Where(x =>
+                    x.YearId == yearId &&
+                    x.PersianExecutionDate == month)
+                .ToListAsync(cancellationToken);
+        }
     }
 }

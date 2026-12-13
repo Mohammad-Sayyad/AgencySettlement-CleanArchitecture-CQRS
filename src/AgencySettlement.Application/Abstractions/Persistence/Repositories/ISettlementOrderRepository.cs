@@ -26,5 +26,10 @@ namespace AgencySettlement.Application.Abstractions.Persistence.Repositories
     int yearId,
     List<int> agencyIds,
     CancellationToken cancellationToken);
+
+        Task<List<SettlementOrder>> GetForMonthlyCalculationByDateAsync(
+     int yearId,
+     string month,
+     CancellationToken cancellationToken);
     }
 }

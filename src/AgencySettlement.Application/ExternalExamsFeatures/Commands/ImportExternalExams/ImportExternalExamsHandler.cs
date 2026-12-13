@@ -12,13 +12,16 @@ public sealed class ImportExamRecordsCommandHandler
 {
     private readonly IExternalExamRecordRepository _repository;
     private readonly ImportExamRecordsCommandValidator _validator;
+    private readonly ISender _sender;
 
     public ImportExamRecordsCommandHandler(
         IExternalExamRecordRepository repository,
-        ImportExamRecordsCommandValidator validator)
+        ImportExamRecordsCommandValidator validator,
+        ISender sender)
     {
         _repository = repository;
         _validator = validator;
+        _sender = sender;
     }
 
     public async Task<ImportExamResult> Handle(
@@ -48,6 +51,26 @@ public sealed class ImportExamRecordsCommandHandler
         var candidateExamIds = items
             .Select(x => x.CandidateExamId)
             .ToList();
+
+        var existingSnapshotRecords =
+    await _repository.GetByAgencyYearAndExecutionDateAsync(
+        record.AgencyId,
+        record.YearId,
+        record.PersianExecutionDate,
+        cancellationToken);
+
+        var receivedCandidateExamIds = candidateExamIds.ToHashSet();
+
+        var recordsToDelete = existingSnapshotRecords
+            .Where(x => !receivedCandidateExamIds.Contains(x.CandidateExamId))
+            .ToList();
+
+        if (recordsToDelete.Count > 0)
+        {
+            await _repository.RemoveRangeAsync(
+                recordsToDelete,
+                cancellationToken);
+        }
 
         var existingRecords =
             await _repository.GetByCandidateExamIdsAsync(

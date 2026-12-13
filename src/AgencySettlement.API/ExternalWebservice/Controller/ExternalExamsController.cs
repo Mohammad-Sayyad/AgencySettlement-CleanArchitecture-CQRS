@@ -2,8 +2,10 @@
 using AgencySettlement.Application.DTOs.SingleLessonDto;
 using AgencySettlement.Application.ExternalExams.Commands;
 using AgencySettlement.Application.ExternalExams.Commands.ImportExternalExams;
+using AgencySettlement.Application.ExternalExamsFeatures.Commands.CreateAgencyBookletCommand;
 using AgencySettlement.Application.ExternalExamsFeatures.Commands.CreateSettlementPaymentCommand;
 using AgencySettlement.Application.ExternalExamsFeatures.Commands.ImportSingleLessons;
+using AgencySettlement.Application.ExternalExamsFeatures.Queris.GetAgencyExamBookletsQuerys;
 using AgencySettlement.Application.ExternalExamsFeatures.Queris.GetExternalSettlementStatusQuery;
 using AgencySettlement.Application.ExternalExamsFeatures.Queris.GetSettlementDatesQuery;
 using AgencySettlement.Application.ExternalExamsFeatures.Queris.GetSettlementOrderReportQuery;
@@ -199,6 +201,39 @@ public sealed class ExternalExamsController : ControllerBase
             newRecords = result.NewRecords,
             duplicateRecords = result.DuplicateRecords
         });
+    }
+
+    [HttpGet("settlement-GetBooklet")]
+    public async Task<IActionResult> GetBooklet(
+     [FromQuery] string persianExecutionDate,
+     [FromQuery] int agencyId,
+     [FromQuery] int yearId,
+     CancellationToken cancellationToken)
+    {
+        var result = await _mediator.Send(
+            new GetAgencyExamBookletsQuery(
+                persianExecutionDate,
+                agencyId,
+                yearId),
+            cancellationToken);
+
+        if (result is null)
+            return NotFound("نماینده موردنظر یافت نشد.");
+
+        return Ok(result);
+    }
+
+
+    [HttpPost("settlement-PostBooklet")]
+    public async Task<IActionResult> PostBooklet(
+       [FromBody] CreateAgencyBookletRequest request,
+       CancellationToken cancellationToken)
+    {
+        var result = await _mediator.Send(
+            new CreateAgencyBookletCommand(request),
+            cancellationToken);
+
+        return Ok(result);
     }
 
 }

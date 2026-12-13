@@ -20,5 +20,11 @@ namespace AgencySettlement.Application.Settlements.Queries.GetSettlementFiltersL
             : IRequest<IReadOnlyList<ExamDateLookupDto>>;
         public sealed record GetSecondExamDatesQuery
             : IRequest<IReadOnlyList<SecondExamDateLookupDto>>;
+
+        public sealed record GetExamDatesByYearQuery(int YearId)
+     : IRequest<IReadOnlyList<string>>;
+
+        public sealed record GetTodayExamDateRangesQuery(int YearId)
+    : IRequest<IReadOnlyList<TodayExamDateRangeDto>>;
     }
 }

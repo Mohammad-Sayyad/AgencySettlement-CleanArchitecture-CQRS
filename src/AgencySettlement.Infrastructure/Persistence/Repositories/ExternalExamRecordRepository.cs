@@ -86,5 +86,27 @@ namespace AgencySettlement.Infrastructure.Persistence.Repositories
                     x.PersianExecutionDate == month)
                 .ToListAsync(cancellationToken);
         }
+
+        public async Task<List<ExternalExamRecord>> GetByAgencyYearAndExecutionDateAsync(
+    int agencyId,
+    int yearId,
+    string persianExecutionDate,
+    CancellationToken cancellationToken)
+        {
+            return await _db.ExternalExamRecords
+                .Where(x =>
+                    x.AgencyId == agencyId &&
+                    x.YearId == yearId &&
+                    x.PersianExecutionDate == persianExecutionDate)
+                .ToListAsync(cancellationToken);
+        }
+
+        public Task RemoveRangeAsync(
+            List<ExternalExamRecord> records,
+            CancellationToken cancellationToken)
+        {
+            _db.ExternalExamRecords.RemoveRange(records);
+            return Task.CompletedTask;
+        }
     }
 }

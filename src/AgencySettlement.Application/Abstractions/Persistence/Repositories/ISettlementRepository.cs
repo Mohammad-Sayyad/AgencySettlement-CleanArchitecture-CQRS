@@ -29,9 +29,10 @@ namespace AgencySettlement.Application.Abstractions.Persistence.Repositories
             CancellationToken cancellationToken);
 
         Task<List<Settlement>> GetForMonthlyCalculationAsync(
-    int yearId,
-    List<int> agencyIds,
-    CancellationToken cancellationToken);
+     int yearId,
+     List<int> agencyIds,
+     string month,
+     CancellationToken cancellationToken);
 
         Task AddAsync(
             Settlement entity,
@@ -40,6 +41,9 @@ namespace AgencySettlement.Application.Abstractions.Persistence.Repositories
         Task SaveChangesAsync(
             CancellationToken cancellationToken);
 
-
+        Task<List<Settlement>> GetForMonthlyCalculationByDateAsync(
+     int yearId,
+     string month,
+     CancellationToken cancellationToken);
     }
 }

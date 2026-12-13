@@ -20,9 +20,17 @@ namespace AgencySettlement.Application.Abstractions.Persistence.ComboBoxReposito
         Task<IReadOnlyList<SecondExamDateLookupDto>> GetSecondExamDatesAsync(
             CancellationToken cancellationToken);
 
-   //     Task<IReadOnlyList<ExamDateLookupDto>> GetExamDatesAsync(
-   //string fromDate,
-   //string toDate,
-   //CancellationToken cancellationToken);
+        Task<IReadOnlyList<string>> GetExamDatesByYearAsync(
+     int yearId,
+     CancellationToken cancellationToken);
+
+        Task<IReadOnlyList<TodayExamDateRangeDto>> GetTodayExamDateRangesAsync(
+    int yearId,
+    string todayPersianDate,
+    CancellationToken cancellationToken);
+        //     Task<IReadOnlyList<ExamDateLookupDto>> GetExamDatesAsync(
+        //string fromDate,
+        //string toDate,
+        //CancellationToken cancellationToken);
     }
 }

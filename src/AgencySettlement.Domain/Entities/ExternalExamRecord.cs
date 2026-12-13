@@ -27,5 +27,7 @@ namespace AgencySettlement.Domain.Entities
         public int RegistrationOrder { get; set; }
 
         public string PersianReceivedDate { get; set; } = null!;
+
+        public int? OrderedRangeNumber { get; set; }
     }
 }
