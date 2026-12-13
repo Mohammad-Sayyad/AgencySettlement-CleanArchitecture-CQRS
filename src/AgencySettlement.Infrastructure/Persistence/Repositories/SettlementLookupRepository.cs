@@ -78,7 +78,40 @@ namespace AgencySettlement.Infrastructure.Persistence.Repositories
                 .ToListAsync(cancellationToken);
         }
 
+        public async Task<IReadOnlyList<string>> GetExamDatesByYearAsync(
+       int yearId,
+       CancellationToken cancellationToken)
+        {
+            return await _context.ExamDates
+                .AsNoTracking()
+                .Where(x => x.YearId == yearId)
+                .OrderBy(x => x.PersianDate)
+                .Select(x => x.PersianDate)
+                .ToListAsync(cancellationToken);
+        }
 
+
+        public async Task<IReadOnlyList<TodayExamDateRangeDto>> GetTodayExamDateRangesAsync(
+    int yearId,
+    string todayPersianDate,
+    CancellationToken cancellationToken)
+        {
+            return await (
+                from examDate in _context.ExamDates.AsNoTracking()
+                join range in _context.ExamDateRanges.AsNoTracking()
+                    on examDate.Id equals range.ExamDateId
+                where examDate.YearId == yearId
+                      && range.StartPersianDate.CompareTo(todayPersianDate) <= 0
+                      && range.EndPersianDate.CompareTo(todayPersianDate) >= 0
+                orderby examDate.PersianDate
+                select new TodayExamDateRangeDto
+                {
+                    ExamDate = examDate.PersianDate,
+                    StartDate = range.StartPersianDate,
+                    EndDate = range.EndPersianDate
+                }
+            ).ToListAsync(cancellationToken);
+        }
         //    public async Task<IReadOnlyList<ExamDateLookupDto>> GetExamDatesAsync(
         //string fromDate,
         //string toDate,

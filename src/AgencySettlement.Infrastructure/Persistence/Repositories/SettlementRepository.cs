@@ -109,5 +109,17 @@ namespace AgencySettlement.Infrastructure.Persistence.Repositories
         {
             return _context.SaveChangesAsync(cancellationToken);
         }
+
+        public async Task<List<Settlement>> GetForMonthlyCalculationByDateAsync(
+     int yearId,
+     string month,
+     CancellationToken cancellationToken)
+        {
+            return await _context.Settlements
+                .Where(x =>
+                    x.YearId == yearId &&
+                    x.PersianExecutionDate == month)
+                .ToListAsync(cancellationToken);
+        }
     }
 }

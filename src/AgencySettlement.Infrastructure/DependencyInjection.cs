@@ -109,6 +109,12 @@ public static class DependencyInjection
     ISettlementFactorReportRepository,
     SettlementFactorReportRepository>();
 
+        services.AddScoped<
+    IAgencyExamBookletRepository,
+    AgencyExamBookletRepository>();
+
+        services.AddScoped<IAgencyBookletRepository, AgencyBookletRepository>();
+
         services.AddScoped<MonthlySettlementCoordinator>();
         services.AddScoped<MonthlySettlementPersistence>();
 

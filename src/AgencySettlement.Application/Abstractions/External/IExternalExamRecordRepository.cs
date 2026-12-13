@@ -35,6 +35,16 @@ namespace AgencySettlement.Application.Abstractions.External
      int yearId,
      string month,
      CancellationToken cancellationToken);
+
+        Task<List<ExternalExamRecord>> GetByAgencyYearAndExecutionDateAsync(
+    int agencyId,
+    int yearId,
+    string persianExecutionDate,
+    CancellationToken cancellationToken);
+
+        Task RemoveRangeAsync(
+            List<ExternalExamRecord> records,
+            CancellationToken cancellationToken);
     }
 }
 

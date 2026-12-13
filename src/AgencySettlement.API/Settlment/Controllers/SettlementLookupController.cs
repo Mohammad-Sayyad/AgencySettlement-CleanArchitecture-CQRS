@@ -1,7 +1,7 @@
 ﻿using MediatR;
 using Microsoft.AspNetCore.Mvc;
 using static AgencySettlement.Application.Settlements.Queries.GetSettlementFiltersLookupQuery.GetSettlementLookupDtoQuery;
-
+using AgencySettlement.Application.Settlements.Queries.GetSettlementFiltersLookupQuery;
 namespace AgencySettlement.API.Settlment.Controllers
 {
     [ApiController]
@@ -47,12 +47,38 @@ namespace AgencySettlement.API.Settlment.Controllers
 
             return Ok(result);
         }
+
+
         [HttpGet("exam-dates2")]
         public async Task<IActionResult> GetExamDates2(
             CancellationToken cancellationToken)
         {
             var result = await _mediator.Send(
                 new GetSecondExamDatesQuery(),
+                cancellationToken);
+
+            return Ok(result);
+        }
+
+        [HttpGet("exam-dates/{year:int}")]
+        public async Task<IActionResult> GetExamDatesByYear(
+    int year,
+    CancellationToken cancellationToken)
+        {
+            var result = await _mediator.Send(
+                new GetExamDatesByYearQuery(year),
+                cancellationToken);
+
+            return Ok(result);
+        }
+
+        [HttpGet("today-exam-date-ranges/{yearId:int}")]
+        public async Task<IActionResult> GetTodayExamDateRanges(
+    int yearId,
+    CancellationToken cancellationToken)
+        {
+            var result = await _mediator.Send(
+                new GetTodayExamDateRangesQuery(yearId),
                 cancellationToken);
 
             return Ok(result);

@@ -41,6 +41,9 @@ namespace AgencySettlement.Application.Abstractions.Persistence.Repositories
         Task SaveChangesAsync(
             CancellationToken cancellationToken);
 
-
+        Task<List<Settlement>> GetForMonthlyCalculationByDateAsync(
+     int yearId,
+     string month,
+     CancellationToken cancellationToken);
     }
 }

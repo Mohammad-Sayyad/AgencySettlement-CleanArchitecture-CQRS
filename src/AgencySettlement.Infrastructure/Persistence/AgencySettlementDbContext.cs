@@ -26,13 +26,16 @@ public sealed class AgencySettlementDbContext(DbContextOptions<AgencySettlementD
     public DbSet<ExamBooklet> ExamBooklets { get; set; }
     public DbSet<Payment> Payments { get; set; }
     public DbSet<ExamDate> ExamDates { get; set; }
+    public DbSet<ExamDateRange> ExamDateRanges { get; set; }
     public DbSet<User> Users { get; set; }
     public DbSet<SettlementItem> SettlementItems { get; set; }
     public DbSet<SettlementPaymentPeriod> SettlementPaymentPeriods { get; set; }
     public DbSet<SettlementPayment> SettlementPayments { get; set; }
     public DbSet<SettlementOrder> SettlementOrders { get; set; }
     public DbSet<SettlementOrderItem> SettlementOrderItems { get; set; }
+    public DbSet<AgencyBooklet> AgencyBooklets => Set<AgencyBooklet>();
 
+    public DbSet<AgencyBookletItem> AgencyBookletItems => Set<AgencyBookletItem>();
     public DbSet<ExternalExamRecordHistory> ExternalExamRecordHistories
         => Set<ExternalExamRecordHistory>();
 
